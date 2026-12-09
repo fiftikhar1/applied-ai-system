@@ -40,5 +40,60 @@ retrieval context. CSV description/notes columns are optional.
 
 ## Architecture
 
-See the Mermaid source in [diagrams/architecture.mmd](diagrams/architecture.mmd).
-Architecture image exports belong in [assets](assets/).
+Source: [docs/architecture.mmd](docs/architecture.mmd).
+
+```mermaid
+flowchart TD
+    subgraph Inputs
+        U[User preferences and optional query]
+        C[songs.csv catalog]
+    end
+
+    subgraph Processing
+        UI[Streamlit form or CLI]
+        Q[Build profile query]
+        L[load_songs and input guardrails]
+        V[Validated song catalog]
+        I[Local index over song attributes and description notes or tags]
+        R[Retrieve matching song context]
+        S[Score genre mood energy and acoustic preferences]
+        F[Combine base score and retrieval relevance]
+        K[Rank songs and select top k]
+        E[Grounded explanation builder]
+    end
+
+    subgraph Results_and_Review
+        O[Ranked recommendations with scores and evidence]
+        H[Human review of relevance explanations and limitations]
+    end
+
+    G[Structured logger for loads fallbacks retrieval matches and outputs]
+    T[Automated tests and edge case checks]
+
+    U --> UI
+    UI --> Q
+    C --> L
+    L --> V
+    V --> I
+    V --> S
+    Q --> R
+    I --> R
+    Q --> S
+    R --> F
+    S --> F
+    F --> K
+    R --> E
+    K --> E
+    E --> O
+    O --> H
+
+    L -. logs .-> G
+    R -. logs matches and fallbacks .-> G
+    K -. logs ranked output .-> G
+    O -. logs final output .-> G
+
+    T -. checks malformed values and loader guardrails .-> L
+    T -. checks empty catalogs and retrieval evidence .-> R
+    T -. checks energy bounds and k less than or equal to zero .-> K
+    T -. checks grounded explanations .-> E
+```
