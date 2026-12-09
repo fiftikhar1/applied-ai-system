@@ -1,19 +1,19 @@
 flowchart TD
-    A[User preferences] --> B[UserProfile]
+    A[User preferences and optional query] --> B[Build profile query]
     C[songs.csv] --> D[load_songs]
     D --> E[Song catalog]
-    B --> F[Recommender]
-    E --> F
-    F --> G[score_song]
-    G --> H[Genre match]
-    G --> I[Mood match]
-    G --> J[Energy proximity]
-    G --> K[Acoustic preference]
-    H --> L[Total compatibility score]
-    I --> L
-    J --> L
+    E --> F[Local TF-IDF-style song index]
+    E --> G[Preference scoring]
+    B --> F
+    B --> G
+    F --> H[Retrieved song context and relevance]
+    G --> I[Base preference score]
+    H --> J[Combine base score and retrieval relevance]
+    I --> J
+    J --> K[Rank and select top k]
+    H --> L[Grounded recommendation explanation]
     K --> L
-    L --> M[recommend_songs]
-    M --> N[Rank by descending score]
-    N --> O[Top k recommendations]
-    O --> P[CLI output and explanation]
+    L --> M[CLI output]
+    D --> N[Structured logs and load fallbacks]
+    F --> O[Retrieval match and fallback logs]
+    K --> P[Recommendation output logs]
