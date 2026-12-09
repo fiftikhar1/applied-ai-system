@@ -19,6 +19,34 @@ Replace this paragraph with your own summary of what your version does.
 
 Explain your design in plain language.
 
+### Architecture Diagram
+
+The system architecture is available as Mermaid source in
+[diagrams/architecture.mmd](diagrams/architecture.mmd). System architecture
+image exports can be stored in [assets](assets/).
+
+```mermaid
+flowchart TD
+    A[User preferences] --> B[UserProfile]
+    C[songs.csv] --> D[load_songs]
+    D --> E[Song catalog]
+    B --> F[Recommender]
+    E --> F
+    F --> G[score_song]
+    G --> H[Genre match]
+    G --> I[Mood match]
+    G --> J[Energy proximity]
+    G --> K[Acoustic preference]
+    H --> L[Total compatibility score]
+    I --> L
+    J --> L
+    K --> L
+    L --> M[recommend_songs]
+    M --> N[Rank by descending score]
+    N --> O[Top k recommendations]
+    O --> P[CLI output and explanation]
+```
+
 Some prompts to answer:
 
 - What features does each `Song` use in your system
