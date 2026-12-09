@@ -15,16 +15,24 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the project's dependencies and run the CLI:
+Install the project's dependencies and launch the Streamlit app:
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m src.main
+streamlit run app.py
 ```
 
-The app loads `data/songs.csv` relative to the project, prints the top five
-recommendations for each sample profile, and writes structured event logs to
-the console. Run tests with `python -m pytest -q`.
+The app loads `data/songs.csv` relative to the project. To run the original
+CLI example instead, use `python -m src.main`. Run tests with
+`python -m pytest -q`.
+
+## Deploy on Streamlit Community Cloud
+
+1. Select the public repository `fiftikhar1/applied-ai-system` in Community
+   Cloud.
+2. Choose the `main` branch and set the app file path to `app.py`.
+3. Deploy. The dependencies are listed in `requirements.txt`; no secrets or
+   external services are required.
 
 The backwards-compatible `recommend_songs(user_prefs, songs, k=5)` function
 and `Recommender` class accept an optional `query` string for additional
